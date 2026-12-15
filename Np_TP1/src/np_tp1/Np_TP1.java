@@ -78,6 +78,11 @@ public class Np_TP1 {
         
         p3.afficherInfos();
         
+        Personne p4 = new Personne("Delos", "Anna", 2002);
+        System.out.println("Delos anna 2002 : ");
+        System.out.println("Le nom est un palindrome ? : " + p4.isPalindrome(p4.getNom()));
+        System.out.println("Le prenom est un palindrome ? : " + p4.isPalindrome(p4.getPrenom()));
+        System.out.println("L'année de naissance est un palindrome ? : " + p4.isPalindrome(String.valueOf(p4.getAnNaissance())));
     }
     
 }

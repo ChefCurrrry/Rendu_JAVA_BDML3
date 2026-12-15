@@ -69,4 +69,44 @@ public class Personne {
         return nbInstance;
     }
     
+    public boolean isBissextile(int anneeNaissance){
+        boolean isBissextile = (anneeNaissance % 4 == 0 && anneeNaissance % 100 != 0)
+                       || anneeNaissance % 400 == 0;
+        return isBissextile;
+    }
+    
+    public boolean isPremier(int n){
+        if (n < 2) {
+            return false;            
+        }
+        for (int i = 2; i < n; i++) {
+            if (n % i == 0) {        
+                return false;
+            }
+        }
+        return true;
+    }
+    
+    public void afficherNbPremier(int anneeNaissance){
+        int compteur = 0;
+        for (int n = 2; n <= anneeNaissance; n++) {
+            if (isPremier(n)) {
+                System.out.print(n + " ");
+                compteur++;
+                if (compteur % 15 == 0) {
+                    System.out.println();
+                }
+            }
+        }
+        System.out.println("");
+        System.out.println("Nombre de Nombres Premiers : " + compteur);
+    }
+    
+    public boolean isPalindrome(String c){
+        String temp ="";
+        for(int i = c.length() - 1; i >= 0; i--){
+            temp += c.charAt(i);
+        }
+        return temp.toLowerCase().equals(c.toLowerCase());
+    }
 }
